@@ -1,0 +1,183 @@
+=<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+          <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark menu">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#inicio">
+                StudyFlow
+            </a>
+
+            <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu"
+            aria-controls="menu"
+            aria-expanded="false"
+            aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+                <a class="nav-link" href="#inicio">Início</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#tarefas">Tarefas</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#disciplinas">Disciplinas</a>
+            </li>
+
+            <li class="nav-item">
+               <a class="nav-link" href="#pesquisa">Pesquisar Conteúdo</a>
+            </li>
+        </ul>
+</div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+
+        <section id="inicio" class="mb-4">
+            <h1>Olá estudante!</h1>
+            <p>Organize seus estudos e acompanhe seu progresso</p>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <div class="card resumo-card p-3">
+                        <h5>Tarefas pendentes</h5>
+                        <h2 id="pendentes">0</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card resumo-card p-3">
+                        <h5>Tarefas Concluídas</h5>
+                        <h2 id="concluidas">0</h2>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card resumo-card p-3">
+                        <h5>Disciplinas Ativas</h5>
+                        <h2 id="total-disciplinas">0</h2>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="tarefas" class="mb-5">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h2>Minhas tarefas</h2>
+                <div class="d-flex gap-2">
+                    <button type="button" id="btn-exemplo-valido" class="btn btn-outline-success btn-sm">
+                        Testar Entrada Válida
+                    </button>
+                    <button type="button" id="btn-exemplo-invalido" class="btn btn-outline-danger btn-sm">
+                        Testar Entrada Inválida
+                    </button>
+                    <button type="button" id="btn-limpar-dados" class="btn btn-outline-secondary btn-sm">
+                        Resetar Dados
+                    </button>
+                </div>
+            </div>
+
+            <div class="card p-4">
+
+                <form id="form-tarefa" novalidate>
+
+                    <div class="mb-3">
+                        <label for="titulo" class="form-label">
+                            Nome da tarefa
+                        </label>
+                        <input type="text" id="titulo"
+                        class="form-control"
+                        placeholder="Ex: Estudar programação">
+                        <div class="invalid-feedback" id="erro-titulo"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="disciplina" class="form-label">
+                            Disciplina
+                        </label>
+                        <input type="text" id="disciplina"
+                        list="sugestoes-disciplinas"
+                        class="form-control"
+                        placeholder="Ex: Desenvolvimento Web">
+                        <datalist id="sugestoes-disciplinas"></datalist>
+                        <div class="invalid-feedback" id="erro-disciplina"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="prazo" class="form-label">
+                            Prazo de entrega
+                        </label>
+                        <input type="date" id="prazo"
+                        class="form-control">
+                        <div class="invalid-feedback" id="erro-prazo"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Adicionar Tarefa</button>
+                </form>
+
+                <div id="mensagem" class="mt-3" aria-live="polite"></div>
+
+                <div id="lista-tarefas" class="mt-3"></div>
+
+            </div>
+
+        </section>
+
+    <section id="disciplinas">
+        <h2>Minhas Disciplinas</h2>
+        <p>Organize as matérias que você está cursando</p>
+
+        <form id="form-disciplina" class="row g-2 mb-3" novalidate>
+            <div class="col-md-8">
+                <label for="nome-disciplina" class="form-label visually-hidden">Nome da disciplina</label>
+                <input type="text" id="nome-disciplina" class="form-control"
+                placeholder="Ex: Algoritmos e Estruturas de Dados">
+                <div class="invalid-feedback" id="erro-nome-disciplina"></div>
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary w-100">Adicionar Disciplina</button>
+            </div>
+        </form>
+
+        <div id="lista-disciplinas"></div>
+    </section>
+    
+    <section id="pesquisa">
+    <h2>Pesquisar Conteúdo</h2>
+    <p>Encontre tarefas e disciplinas cadastradas pelo título ou matéria.</p>
+
+    <div class="mb-3">
+        <label for="campo-pesquisa" class="form-label">Buscar por palavra-chave</label>
+        <input type="search" id="campo-pesquisa" class="form-control"
+        placeholder="Digite o nome de uma tarefa ou disciplina...">
+    </div>
+
+    <div id="resultados-pesquisa"></div>
+</section>
+        
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>

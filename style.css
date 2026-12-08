@@ -1,0 +1,195 @@
+
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f8f6fc;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+}
+
+/* MENU */
+.menu {
+    background-color: #8064a9;
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 24px;
+    color: white;
+}
+
+.navbar-brand:hover {
+    color: #eee5fa;
+}
+
+.nav-link {
+    color: white !important;
+    margin-left: 15px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #e4d5fa !important;
+}
+
+/* CONTEÚDO PRINCIPAL */
+main {
+    min-height: 80vh;
+}
+
+section {
+    padding-top: 20px;
+    scroll-margin-top: 10px;
+}
+
+h1 {
+    color: #604785;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #705394;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+h5 {
+    color: #604785;
+    font-weight: bold;
+}
+
+p {
+    color: #666;
+}
+
+/* CARDS DE RESUMO */
+.resumo-card {
+    background-color: white;
+    border: none;
+    border-left: 5px solid #a88bcf;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    transition: 0.3s;
+    height: 100%;
+}
+
+.resumo-card:hover {
+    transform: translateY(-3px);
+}
+
+.resumo-card h2 {
+    color: #8064a9;
+    margin-top: 10px;
+}
+
+/* FORMULÁRIO */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    background-color: white;
+}
+
+.form-label {
+    color: #604785;
+    font-weight: bold;
+}
+
+.form-control {
+    border: 1px solid #d8cce8;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.form-control:focus {
+    border-color: #9678bd;
+    box-shadow: 0 0 0 0.2rem rgba(128, 100, 169, 0.15);
+}
+
+.tarefa-concluida {
+        text-decoration: line-through;
+        color: #6c757d;
+    }
+
+/* BOTÕES */
+.btn-primary {
+    background-color: #8064a9;
+    border-color: #8064a9;
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+.btn-primary:hover {
+    background-color: #604785;
+    border-color: #604785;
+}
+
+/* SEÇÕES */
+#disciplinas,
+#pesquisa {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+
+    .navbar-brand {
+        font-size: 21px;
+    }
+
+    .nav-link {
+        margin-left: 0;
+        padding: 10px 0;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .card {
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 576px){
+
+    .menu {
+        padding: 10px;
+    }
+
+    main {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    #disciplinas,
+    #pesquisa {
+        padding: 18px;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+
+    .resumo-card {
+        padding: 18px !important; 
+    }
+}
